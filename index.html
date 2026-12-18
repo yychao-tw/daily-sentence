@@ -10,13 +10,13 @@
   body {
     margin: 0; padding: 28px 16px 56px; min-height: 100vh;
     font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
-    color: #1d2b1f;
+    color: #f4fbf0;
     background:
       radial-gradient(circle at 50% -10%, rgba(255,255,255,.95) 0 180px, transparent 181px),
       repeating-linear-gradient(90deg, #6fbf7f 0 90px, #7cc98c 90px 180px);
     background-attachment: fixed;
   }
-  main { max-width: 780px; margin: 0 auto; position: relative; }
+  main { max-width: 780px; margin: 0 auto; }
   .hero { text-align: center; margin: 6px 0 26px; }
   .mascot { font-size: 72px; line-height: 1; display: inline-block; animation: bounce 2.2s ease-in-out infinite; }
   @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
@@ -25,19 +25,13 @@
     font-size: clamp(38px, 8vw, 56px); margin: 10px 0 6px; letter-spacing: 2px;
     color: #fffdf5; text-shadow: 0 3px 0 #2f7d4f, 0 6px 14px rgba(31,61,43,.35);
   }
-  .sub {
-    display: inline-block; margin: 6px 0 0; padding: 8px 18px; border-radius: 999px;
-    background: #1f3d2b; color: #ffd66e; font-size: 18px; font-weight: 800; letter-spacing: 1px;
-    box-shadow: inset 0 0 0 2px rgba(255,214,110,.55);
-  }
   .card {
     background: linear-gradient(160deg, #175c33, #0f4425);
-    border: 3px solid #0b331c; color: #f4fbf0; border-radius: 24px;
-    padding: 24px 26px 26px; margin-bottom: 20px; position: relative; overflow: hidden;
+    border: 3px solid #0b331c; border-radius: 24px;
+    padding: 24px 26px 26px; margin-bottom: 20px;
     box-shadow: 0 10px 0 rgba(31,61,43,.28), 0 18px 34px rgba(31,61,43,.22);
   }
-  .card > * { position: relative; z-index: 1; }
-  .card.latest { border-color: #e0655a; transform: rotate(-.4deg); }
+  .card.latest { border-color: #e0655a; }
   .badge {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
     background: #e0655a; color: #fff; font-size: 16px; font-weight: 800;
@@ -46,50 +40,57 @@
   details.card { padding: 0; }
   details.card > summary {
     cursor: pointer; list-style: none; padding: 20px 26px;
-    font-size: 22px; font-weight: 900; color: #1f3d2b;
+    font-size: 24px; font-weight: 900; color: #ffffff;
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   }
   details.card > summary::-webkit-details-marker { display: none; }
-  details.card > summary .badge { background: #2f7d4f; box-shadow: 0 3px 0 #22603c; margin: 0; }
-  details.card > summary .open-hint { margin-left: auto; font-size: 16px; color: #2f7d4f; }
+  details.card > summary .badge { background: #2f7d4f; box-shadow: 0 3px 0 #1e5c38; margin: 0; }
+  details.card > summary .open-hint { margin-left: auto; font-size: 16px; font-weight: 800; color: #ffe08a; }
   details.card[open] > summary .open-hint::after { content: "收起 ▲"; }
   details.card:not([open]) > summary .open-hint::after { content: "點開看 ▼"; }
   details.card .card-body { padding: 0 26px 26px; }
-  .section-title { font-size: 24px; font-weight: 900; color: #ffe08a; margin-bottom: 12px; }
-  .topic { font-size: clamp(36px, 7vw, 48px); font-weight: 900; color: #1f3d2b; margin-bottom: 8px; }
-  .meaning { font-size: 21px; line-height: 1.65; color: #4a5a4e; margin-bottom: 18px; }
+  .section-title { font-size: 24px; font-weight: 900; color: #ffe08a; margin-bottom: 6px; }
+  .topic-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .topic { font-size: clamp(38px, 7vw, 50px); font-weight: 900; color: #ffffff; letter-spacing: 4px; line-height: 1.5; }
+  .topic ruby { ruby-position: over; }
+  .topic rt { font-size: 16px; font-weight: 700; color: #cfe8d4; letter-spacing: 0; }
+  .speak {
+    width: 46px; height: 46px; flex: 0 0 auto; cursor: pointer; padding: 0;
+    border: 2px solid rgba(255,255,255,.65); border-radius: 50%;
+    background: rgba(255,255,255,.14); color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .speak svg { width: 24px; height: 24px; display: block; }
+  .speak:hover { background: rgba(255,255,255,.28); }
+  .speak:active { transform: scale(.94); }
+  .meaning { font-size: 21px; line-height: 1.65; color: #d7ecd9; margin-bottom: 18px; }
   .bubble {
-    background: #eef8f0; border: 3px dashed #57b06e;
+    background: rgba(255,255,255,.12); border: 3px dashed #9fd3a8;
     border-radius: 22px; padding: 20px 22px;
-    font-size: clamp(26px, 5.5vw, 34px); line-height: 1.65; font-weight: 800; color: #1d2b1f;
+    font-size: clamp(26px, 5.5vw, 34px); line-height: 1.65; font-weight: 800; color: #ffffff;
   }
   .bubble::before {
     content: "⚾ 揮棒範例"; display: block; font-size: 16px; font-weight: 800;
-    color: #2f7d4f; margin-bottom: 8px; letter-spacing: 1px;
+    color: #ffe08a; margin-bottom: 8px; letter-spacing: 1px;
   }
-  .speak {
-    margin-top: 16px; font-size: 19px; font-weight: 800; cursor: pointer;
-    padding: 13px 24px; border: 0; border-radius: 999px;
-    background: #ffc44d; color: #5c3a00; box-shadow: 0 5px 0 #d99a26;
-  }
-  .speak:active { transform: translateY(3px); box-shadow: 0 2px 0 #c47f00; }
-  .innings { margin-top: 22px; border-top: 3px dashed #e8dcc0; padding-top: 18px; }
-  .innings-title { font-size: 24px; font-weight: 900; color: #1f3d2b; margin-bottom: 14px; }
+  .innings { margin-top: 22px; border-top: 3px dashed rgba(255,255,255,.35); padding-top: 18px; }
+  .innings-title { font-size: 24px; font-weight: 900; color: #ffe08a; margin-bottom: 14px; }
   .inning {
     background: rgba(255,255,255,.09); border: 2px solid rgba(255,255,255,.25); border-radius: 18px;
     padding: 16px 18px; margin-bottom: 12px;
   }
-  .inning-subject { font-size: 20px; font-weight: 900; color: #d65a50; margin-bottom: 6px; }
+  .inning-subject { font-size: 20px; font-weight: 900; color: #ffe08a; margin-bottom: 6px; }
   .inning-content { font-size: 20px; line-height: 1.65; }
-  .inning-challenge { font-size: 20px; line-height: 1.65; font-weight: 800; margin-top: 8px; }
+  .inning-challenge { font-size: 20px; line-height: 1.65; font-weight: 800; margin-top: 8px; color: #ffd9d2; }
   details.answer { margin-top: 10px; }
   details.answer summary {
     cursor: pointer; list-style: none; display: inline-block;
-    padding: 8px 16px; border-radius: 999px; background: #2f7d4f; color: #fff;
-    font-size: 16px; font-weight: 800; box-shadow: 0 3px 0 #22603c;
+    padding: 8px 16px; border-radius: 999px; background: #ffc44d; color: #5c3a00;
+    font-size: 16px; font-weight: 800; box-shadow: 0 3px 0 #d99a26;
   }
   details.answer summary::-webkit-details-marker { display: none; }
-  .answer-text { margin-top: 10px; font-size: 20px; line-height: 1.65; font-weight: 700; color: #2f7d4f; }
+  .answer-text { margin-top: 10px; font-size: 20px; line-height: 1.65; font-weight: 700; color: #b9e7c0; }
   .msg {
     font-size: 21px; font-weight: 800; line-height: 1.7; text-align: center;
     padding: 28px 8px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.35);
@@ -178,7 +179,7 @@
           html += '<div class="section-title">⚾ 今日造句</div>' +
             '<div class="topic-row"><span class="topic">' + topicHtml + "</span>" +
             '<button class="speak" aria-label="唸給我聽" title="唸給我聽" onclick="speakSentence(this.dataset.text)" data-text="' +
-              esc(topicText + "。" + day.sentence.sentence) + '">🗣️</button></div>' +
+              esc(topicText + "。" + day.sentence.sentence) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button></div>' +
             '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
             '<div class="bubble">' + esc(day.sentence.sentence) + "</div>";
         }
