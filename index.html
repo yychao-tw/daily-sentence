@@ -35,20 +35,24 @@
     padding: 24px 26px 26px; margin-bottom: 20px; position: relative; overflow: hidden;
     box-shadow: 0 10px 0 rgba(18,61,34,.35), 0 18px 34px rgba(18,61,34,.25);
   }
-  .card::before, .card::after {
-    content: ""; position: absolute; top: -30px; bottom: -30px; width: 26px;
-    background-image: radial-gradient(circle, #d33 3.2px, transparent 3.6px);
-    background-size: 26px 22px; opacity: .55; pointer-events: none;
-  }
-  .card::before { left: 2px; transform: rotate(6deg); }
-  .card::after { right: 2px; transform: rotate(-6deg); }
   .card.latest { border-color: #d33; transform: rotate(-.4deg); }
   .badge {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
     background: #d33; color: #fff; font-size: 16px; font-weight: 800;
     box-shadow: 0 3px 0 #8f1d1d; margin-bottom: 14px;
   }
-  .card:not(.latest) .badge { background: #176b33; box-shadow: 0 3px 0 #0e4a22; }
+  details.card { padding: 0; }
+  details.card > summary {
+    cursor: pointer; list-style: none; padding: 20px 26px;
+    font-size: 22px; font-weight: 900; color: #123d22;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary .badge { background: #176b33; box-shadow: 0 3px 0 #0e4a22; margin: 0; }
+  details.card > summary .open-hint { margin-left: auto; font-size: 16px; color: #176b33; }
+  details.card[open] > summary .open-hint::after { content: "收起 ▲"; }
+  details.card:not([open]) > summary .open-hint::after { content: "點開看 ▼"; }
+  details.card .card-body { padding: 0 26px 26px; }
   .topic { font-size: clamp(36px, 7vw, 48px); font-weight: 900; color: #123d22; margin-bottom: 8px; }
   .meaning { font-size: 21px; line-height: 1.65; color: #4a5a4e; margin-bottom: 18px; }
   .bubble {
@@ -66,6 +70,23 @@
     background: #ffb020; color: #5c3a00; box-shadow: 0 5px 0 #c47f00;
   }
   .speak:active { transform: translateY(3px); box-shadow: 0 2px 0 #c47f00; }
+  .innings { margin-top: 22px; border-top: 3px dashed #d8c9a3; padding-top: 18px; }
+  .innings-title { font-size: 24px; font-weight: 900; color: #123d22; margin-bottom: 14px; }
+  .inning {
+    background: #fff; border: 2px solid #bfe3c8; border-radius: 18px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .inning-subject { font-size: 20px; font-weight: 900; color: #d33; margin-bottom: 6px; }
+  .inning-content { font-size: 20px; line-height: 1.65; }
+  .inning-challenge { font-size: 20px; line-height: 1.65; font-weight: 800; margin-top: 8px; }
+  details.answer { margin-top: 10px; }
+  details.answer summary {
+    cursor: pointer; list-style: none; display: inline-block;
+    padding: 8px 16px; border-radius: 999px; background: #176b33; color: #fff;
+    font-size: 16px; font-weight: 800; box-shadow: 0 3px 0 #0e4a22;
+  }
+  details.answer summary::-webkit-details-marker { display: none; }
+  .answer-text { margin-top: 10px; font-size: 20px; line-height: 1.65; font-weight: 700; color: #176b33; }
   .msg {
     font-size: 21px; font-weight: 800; line-height: 1.7; text-align: center;
     padding: 28px 8px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.35);
@@ -116,20 +137,50 @@
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error(res.status);
       const text = await res.text();
-      const rows = text.split(/\r?\n/)
-        .map(line => line.split(/[｜|]/).map(s => s.trim()))
-        .filter(parts => parts.length >= 4 && /^\d{4}-\d{2}-\d{2}$/.test(parts[0]))
-        .sort((a, b) => b[0].localeCompare(a[0]));
-      if (!rows.length) throw new Error("empty");
-      list.innerHTML = rows.map((r, i) =>
-        '<section class="card' + (i === 0 ? " latest" : "") + '">' +
-        '<span class="badge">' + (i === 0 ? "🧢 今日打席・" : "📋 過去戰績・") + esc(r[0]) + "</span>" +
-        '<div class="topic">' + esc(r[1]) + "</div>" +
-        '<div class="meaning">' + esc(r[2]) + "</div>" +
-        '<div class="bubble">' + esc(r[3]) + "</div>" +
-        '<button class="speak" onclick="speakSentence(this.dataset.text)" data-text="' +
-          esc(r[1] + "。" + r[3]) + '">🔊 唸給我聽</button>' +
-        "</section>").join("");
+      const lines = text.split(/\r?\n/)
+        .map(line => line.split(/[｜|]/).map(x => x.trim()))
+        .filter(parts => parts.length >= 4 && /^\d{4}-\d{2}-\d{2}$/.test(parts[0]));
+      const byDate = {};
+      for (const parts of lines) {
+        const d = parts[0];
+        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [] };
+        if (parts[1] === "重點" && parts.length >= 6) {
+          byDate[d].highlights.push({ subject: parts[2], content: parts[3], challenge: parts[4], answer: parts[5] });
+        } else if (!byDate[d].sentence) {
+          byDate[d].sentence = { topic: parts[1], meaning: parts[2], sentence: parts[3] };
+        }
+      }
+      const days = Object.values(byDate).sort((a, b) => b.date.localeCompare(a.date));
+      if (!days.length) throw new Error("empty");
+      const inningsHtml = day => day.highlights.length ?
+        '<div class="innings"><div class="innings-title">🏟️ 今日五局挑戰</div>' +
+        day.highlights.map((h, i) =>
+          '<div class="inning"><div class="inning-subject">第' + "一二三四五"[i] + "局・" + esc(h.subject) + "</div>" +
+          '<div class="inning-content">' + esc(h.content) + "</div>" +
+          '<div class="inning-challenge">🎯 ' + esc(h.challenge) + "</div>" +
+          '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(h.answer) + "</div></details></div>"
+        ).join("") + "</div>" : "";
+      const bodyHtml = day => {
+        let html = "";
+        if (day.sentence) {
+          html += '<div class="topic">' + esc(day.sentence.topic) + "</div>" +
+            '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
+            '<div class="bubble">' + esc(day.sentence.sentence) + "</div>" +
+            '<button class="speak" onclick="speakSentence(this.dataset.text)" data-text="' +
+              esc(day.sentence.topic + "。" + day.sentence.sentence) + '">🔊 唸給我聽</button>';
+        }
+        return html + inningsHtml(day);
+      };
+      list.innerHTML = days.map((day, i) => {
+        if (i === 0) {
+          return '<section class="card latest"><span class="badge">🧢 今日打席・' + esc(day.date) + "</span>" +
+            bodyHtml(day) + "</section>";
+        }
+        const label = day.sentence ? day.sentence.topic : "各科重點";
+        return '<details class="card"><summary><span class="badge">📋 ' + esc(day.date) + "</span>" +
+          "<span>" + esc(label) + '</span><span class="open-hint"></span></summary>' +
+          '<div class="card-body">' + bodyHtml(day) + "</div></details>";
+      }).join("");
     } catch (e) {
       list.innerHTML =
         '<p class="msg">哎呀，比賽暫停了 😢<br>檢查一下網路，再試一次吧！</p>' +
