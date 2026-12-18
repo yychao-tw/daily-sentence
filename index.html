@@ -51,9 +51,14 @@
   details.card .card-body { padding: 0 26px 26px; }
   .section-title { font-size: 24px; font-weight: 900; color: #ffe08a; margin-bottom: 6px; }
   .topic-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
-  .topic { font-size: clamp(38px, 7vw, 50px); font-weight: 900; color: #ffffff; letter-spacing: 4px; line-height: 1.5; }
-  .topic ruby { ruby-position: over; }
-  .topic rt { font-size: 16px; font-weight: 700; color: #cfe8d4; letter-spacing: 0; }
+  .topic { font-size: clamp(38px, 7vw, 50px); font-weight: 900; color: #ffffff; letter-spacing: 0; line-height: 1.35; }
+  .zy-char { display: inline-flex; align-items: center; margin-right: 10px; }
+  .zy-char:last-child { margin-right: 0; }
+  .zy {
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-size: 15px; font-weight: 700; color: #cfe8d4;
+    letter-spacing: 1px; line-height: 1; margin-left: 3px;
+  }
   .speak {
     width: 46px; height: 46px; flex: 0 0 auto; cursor: pointer; padding: 0;
     border: 2px solid rgba(255,255,255,.65); border-radius: 50%;
@@ -174,7 +179,7 @@
           const chars = [...topicText];
           if (syllables.length === chars.length && chars.length > 0) {
             topicHtml = chars.map((ch, i) =>
-              "<ruby>" + esc(ch) + "<rt>" + esc(syllables[i]) + "</rt></ruby>").join("");
+              '<span class="zy-char">' + esc(ch) + '<span class="zy">' + esc(syllables[i]) + "</span></span>").join("");
           }
           html += '<div class="section-title">⚾ 今日造句</div>' +
             '<div class="topic-row"><span class="topic">' + topicHtml + "</span>" +
