@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>每日造句大冒險</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 28px 16px 56px; min-height: 100vh;
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: #25324a;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,.95) 0 46px, transparent 47px),
+      radial-gradient(circle at 88% 14%, rgba(255,255,255,.85) 0 60px, transparent 61px),
+      radial-gradient(circle at 78% 88%, rgba(255,255,255,.55) 0 80px, transparent 81px),
+      linear-gradient(180deg, #8fd8ff 0%, #c9f2ff 42%, #fff3c4 100%);
+    background-attachment: fixed;
+  }
+  main { max-width: 780px; margin: 0 auto; position: relative; }
+  .hero { text-align: center; margin: 6px 0 26px; }
+  .mascot { font-size: 64px; line-height: 1; display: inline-block; animation: bounce 2.2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
+  h1 {
+    font-size: clamp(38px, 8vw, 56px); margin: 10px 0 6px; letter-spacing: 2px;
+    color: #17456e; text-shadow: 0 3px 0 rgba(255,255,255,.85);
+  }
+  .sub { margin: 0; font-size: 19px; font-weight: 700; color: #38658c; }
+  .card {
+    background: rgba(255,255,255,.96); border: 3px solid #bfe6ff; border-radius: 28px;
+    padding: 24px 26px 26px; margin-bottom: 20px;
+    box-shadow: 0 10px 0 rgba(56,132,190,.18), 0 18px 34px rgba(23,69,110,.14);
+  }
+  .card.latest { border-color: #ffb020; transform: rotate(-.4deg); }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: #ffcf3f; color: #6b4300; font-size: 16px; font-weight: 800;
+    box-shadow: 0 3px 0 #e09a00; margin-bottom: 14px;
+  }
+  .card:not(.latest) .badge { background: #dff3ff; color: #38658c; box-shadow: 0 3px 0 #a9d8f5; }
+  .topic { font-size: clamp(36px, 7vw, 48px); font-weight: 900; color: #e4572e; margin-bottom: 8px; }
+  .meaning { font-size: 21px; line-height: 1.65; color: #4a5a73; margin-bottom: 18px; }
+  .bubble {
+    position: relative; background: #fff7d6; border: 3px dashed #ffb020;
+    border-radius: 22px; padding: 20px 22px;
+    font-size: clamp(26px, 5.5vw, 34px); line-height: 1.65; font-weight: 800; color: #25324a;
+  }
+  .bubble::before {
+    content: "✏️ 造句範例"; display: block; font-size: 16px; font-weight: 800;
+    color: #b45309; margin-bottom: 8px; letter-spacing: 1px;
+  }
+  .speak {
+    margin-top: 16px; font-size: 19px; font-weight: 800; cursor: pointer;
+    padding: 13px 24px; border: 0; border-radius: 999px;
+    background: #2fb457; color: #fff; box-shadow: 0 5px 0 #1e7f3c;
+  }
+  .speak:active { transform: translateY(3px); box-shadow: 0 2px 0 #1e7f3c; }
+  .msg { font-size: 21px; font-weight: 700; line-height: 1.7; text-align: center; padding: 28px 8px; }
+  .retry {
+    display: block; margin: 8px auto; font-size: 19px; font-weight: 800; cursor: pointer;
+    padding: 13px 26px; border: 0; border-radius: 999px;
+    background: #ffb020; color: #5c3a00; box-shadow: 0 5px 0 #e09a00;
+  }
+  .fallback { margin-top: 30px; text-align: center; font-size: 16px; color: #38658c; }
+  a { color: #b45309; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="mascot" aria-hidden="true">🦊</div>
+    <h1>每日造句大冒險</h1>
+    <p class="sub">⭐ 每天晚上 6 點更新，今天的任務在最上面 ⭐</p>
+  </div>
+  <div id="list"><p class="msg">正在打開任務寶箱… 🎁</p></div>
+  <p class="fallback">看不到內容時，<a id="doclink" href="#">點這裡直接開文件</a>。</p>
+</main>
+<script>
+  const DOC_ID = "1X-5joaU7Ll6pAFpEKaP7PJ3gUdDF_SU57u5I3EWAU7o";
+  const list = document.getElementById("list");
+  document.getElementById("doclink").href =
+    "https://docs.google.com/document/d/" + DOC_ID + "/preview";
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function speak(text) {
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-TW"; u.rate = 0.9;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  window.speakSentence = speak;
+
+  async function load() {
+    try {
+      const url = "https://docs.google.com/document/d/" + DOC_ID +
+        "/export?format=txt&t=" + Date.now();
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      const text = await res.text();
+      const rows = text.split(/\r?\n/)
+        .map(line => line.split(/[｜|]/).map(s => s.trim()))
+        .filter(parts => parts.length >= 4 && /^\d{4}-\d{2}-\d{2}$/.test(parts[0]))
+        .sort((a, b) => b[0].localeCompare(a[0]));
+      if (!rows.length) throw new Error("empty");
+      list.innerHTML = rows.map((r, i) =>
+        '<section class="card' + (i === 0 ? " latest" : "") + '">' +
+        '<span class="badge">' + (i === 0 ? "🎯 今日任務・" : "📚 複習・") + esc(r[0]) + "</span>" +
+        '<div class="topic">' + esc(r[1]) + "</div>" +
+        '<div class="meaning">' + esc(r[2]) + "</div>" +
+        '<div class="bubble">' + esc(r[3]) + "</div>" +
+        '<button class="speak" onclick="speakSentence(this.dataset.text)" data-text="' +
+          esc(r[1] + "。" + r[3]) + '">🔊 唸給我聽</button>' +
+        "</section>").join("");
+    } catch (e) {
+      list.innerHTML =
+        '<p class="msg">哎呀，任務寶箱打不開 😢<br>檢查一下網路，再試一次吧！</p>' +
+        '<button class="retry" onclick="load()">再試一次</button>';
+    }
+  }
+  load();
+</script>
+</body>
+</html>
