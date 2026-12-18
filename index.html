@@ -168,9 +168,15 @@
           const m = day.sentence.topic.match(/^(.*?)[（(]([^）)]*)[）)]\s*$/);
           const topicText = m ? m[1].trim() : day.sentence.topic;
           const zhuyin = m ? m[2].trim() : "";
+          let topicHtml = esc(topicText);
+          const syllables = zhuyin ? zhuyin.split(/\s+/) : [];
+          const chars = [...topicText];
+          if (syllables.length === chars.length && chars.length > 0) {
+            topicHtml = chars.map((ch, i) =>
+              "<ruby>" + esc(ch) + "<rt>" + esc(syllables[i]) + "</rt></ruby>").join("");
+          }
           html += '<div class="section-title">⚾ 今日造句</div>' +
-            '<div class="topic-row"><span class="topic">' + esc(topicText) + "</span>" +
-            (zhuyin ? '<span class="zhuyin">' + esc(zhuyin) + "</span>" : "") +
+            '<div class="topic-row"><span class="topic">' + topicHtml + "</span>" +
             '<button class="speak" aria-label="唸給我聽" title="唸給我聽" onclick="speakSentence(this.dataset.text)" data-text="' +
               esc(topicText + "。" + day.sentence.sentence) + '">🗣️</button></div>' +
             '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
