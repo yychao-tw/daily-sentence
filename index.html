@@ -167,12 +167,16 @@
       const bodyHtml = day => {
         let html = "";
         if (day.sentence) {
+          const m = day.sentence.topic.match(/^(.*?)[（(]([^）)]*)[）)]\s*$/);
+          const topicText = m ? m[1].trim() : day.sentence.topic;
+          const zhuyin = m ? m[2].trim() : "";
           html += '<div class="section-title">⚾ 今日造句</div>' +
-            '<div class="topic">' + esc(day.sentence.topic) + "</div>" +
+            '<div class="topic-row"><span class="topic">' + esc(topicText) + "</span>" +
+            (zhuyin ? '<span class="zhuyin">' + esc(zhuyin) + "</span>" : "") +
+            '<button class="speak" aria-label="唸給我聽" title="唸給我聽" onclick="speakSentence(this.dataset.text)" data-text="' +
+              esc(topicText + "。" + day.sentence.sentence) + '">🗣️</button></div>' +
             '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
-            '<div class="bubble">' + esc(day.sentence.sentence) + "</div>" +
-            '<button class="speak" onclick="speakSentence(this.dataset.text)" data-text="' +
-              esc(day.sentence.topic + "。" + day.sentence.sentence) + '">🔊 唸給我聽</button>';
+            '<div class="bubble">' + esc(day.sentence.sentence) + "</div>";
         }
         return html + inningsHtml(day);
       };
@@ -181,7 +185,7 @@
           return '<section class="card latest"><span class="badge">🧢 今日打席・' + esc(day.date) + "</span>" +
             bodyHtml(day) + "</section>";
         }
-        const label = day.sentence ? day.sentence.topic : "各科重點";
+        const label = day.sentence ? day.sentence.topic.replace(/[（(][^）)]*[）)]\s*$/, "") : "各科重點";
         return '<details class="card"><summary><span class="badge">📋 ' + esc(day.date) + "</span>" +
           "<span>" + esc(label) + '</span><span class="open-hint"></span></summary>' +
           '<div class="card-body">' + bodyHtml(day) + "</div></details>";
