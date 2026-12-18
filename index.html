@@ -16,7 +16,12 @@
       repeating-linear-gradient(90deg, #6fbf7f 0 90px, #7cc98c 90px 180px);
     background-attachment: fixed;
   }
-  main { max-width: 780px; margin: 0 auto; }
+  main { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+  .field-decor {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .field-decor svg { width: min(110vmin, 900px); height: auto; opacity: .5; }
   .hero { text-align: center; margin: 6px 0 26px; }
   .mascot { font-size: 72px; line-height: 1; display: inline-block; animation: bounce 2.2s ease-in-out infinite; }
   @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
@@ -125,6 +130,19 @@
 </style>
 </head>
 <body>
+<div class="field-decor" aria-hidden="true">
+<svg viewBox="0 0 600 600" fill="none">
+  <polygon points="300,90 510,300 300,510 90,300" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="300" cy="300" r="26" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.8)" stroke-width="4"/>
+  <rect x="286" y="296" width="28" height="8" rx="3" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="rgba(31,61,43,.35)" stroke-width="2">
+    <rect x="496" y="286" width="28" height="28" rx="4" transform="rotate(45 510 300)"/>
+    <rect x="286" y="76" width="28" height="28" rx="4" transform="rotate(45 300 90)"/>
+    <rect x="76" y="286" width="28" height="28" rx="4" transform="rotate(45 90 300)"/>
+  </g>
+  <polygon points="284,494 316,494 316,510 300,526 284,510" fill="#ffffff" stroke="rgba(31,61,43,.35)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+</div>
 <main>
   <div class="hero">
     <div class="mascot" aria-hidden="true">⚾</div>
