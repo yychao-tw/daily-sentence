@@ -54,11 +54,17 @@
   .topic { font-size: clamp(38px, 7vw, 50px); font-weight: 900; color: #ffffff; letter-spacing: 0; line-height: 1.35; }
   .zy-char { display: inline-flex; align-items: center; margin-right: 10px; }
   .zy-char:last-child { margin-right: 0; }
+  .zy-wrap { position: relative; display: inline-block; margin-left: 3px; margin-right: 9px; }
   .zy {
     writing-mode: vertical-rl; text-orientation: upright;
     font-size: 15px; font-weight: 700; color: #cfe8d4;
-    letter-spacing: 1px; line-height: 1; margin-left: 3px;
+    letter-spacing: 1px; line-height: 1;
   }
+  .zy-tone {
+    position: absolute; right: -10px; bottom: 1px;
+    font-size: 14px; font-weight: 700; color: #cfe8d4; line-height: 1;
+  }
+  .zy-tone.light { right: auto; left: 50%; transform: translateX(-50%); top: -12px; bottom: auto; }
   .speak {
     width: 46px; height: 46px; flex: 0 0 auto; cursor: pointer; padding: 0;
     border: 2px solid rgba(255,255,255,.65); border-radius: 50%;
@@ -178,8 +184,15 @@
           const syllables = zhuyin ? zhuyin.split(/\s+/) : [];
           const chars = [...topicText];
           if (syllables.length === chars.length && chars.length > 0) {
-            topicHtml = chars.map((ch, i) =>
-              '<span class="zy-char">' + esc(ch) + '<span class="zy">' + esc(syllables[i]) + "</span></span>").join("");
+            topicHtml = chars.map((ch, i) => {
+              let syl = syllables[i], tone = "";
+              const tm = syl.match(/[ˊˇˋ˙]/);
+              if (tm) { tone = tm[0]; syl = syl.replace(tone, ""); }
+              const toneHtml = tone ?
+                '<span class="zy-tone' + (tone === "˙" ? " light" : "") + '">' + esc(tone) + "</span>" : "";
+              return '<span class="zy-char">' + esc(ch) +
+                '<span class="zy-wrap"><span class="zy">' + esc(syl) + "</span>" + toneHtml + "</span></span>";
+            }).join("");
           }
           html += '<div class="section-title">⚾ 今日造句</div>' +
             '<div class="topic-row"><span class="topic">' + topicHtml + "</span>" +
