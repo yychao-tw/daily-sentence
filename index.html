@@ -61,6 +61,7 @@
   details.card[open] > summary .open-hint::after { content: "收起 ▲"; }
   details.card:not([open]) > summary .open-hint::after { content: "點開看 ▼"; }
   details.card .card-body { padding: 0 26px 26px; }
+  .section-title { font-size: 24px; font-weight: 900; color: #1f3d2b; margin-bottom: 12px; }
   .topic { font-size: clamp(36px, 7vw, 48px); font-weight: 900; color: #1f3d2b; margin-bottom: 8px; }
   .meaning { font-size: 21px; line-height: 1.65; color: #4a5a4e; margin-bottom: 18px; }
   .bubble {
@@ -170,7 +171,8 @@
       const bodyHtml = day => {
         let html = "";
         if (day.sentence) {
-          html += '<div class="topic">' + esc(day.sentence.topic) + "</div>" +
+          html += '<div class="section-title">⚾ 今日造句</div>' +
+            '<div class="topic">' + esc(day.sentence.topic) + "</div>" +
             '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
             '<div class="bubble">' + esc(day.sentence.sentence) + "</div>" +
             '<button class="speak" onclick="speakSentence(this.dataset.text)" data-text="' +
