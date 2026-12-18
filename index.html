@@ -59,14 +59,14 @@
   .topic { font-size: clamp(38px, 7vw, 50px); font-weight: 900; color: #ffffff; letter-spacing: 0; line-height: 1.35; }
   .zy-char { display: inline-flex; align-items: center; margin-right: 10px; }
   .zy-char:last-child { margin-right: 0; }
-  .zy-wrap { position: relative; display: inline-block; margin-left: 3px; margin-right: 9px; }
+  .zy-wrap { position: relative; display: inline-block; width: 18px; margin-left: 3px; margin-right: 12px; text-align: center; }
   .zy {
     writing-mode: vertical-rl; text-orientation: upright;
     font-size: 15px; font-weight: 700; color: #cfe8d4;
     letter-spacing: 1px; line-height: 1;
   }
   .zy-tone {
-    position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+    position: absolute; left: 17px; top: 50%; transform: translateY(-50%);
     font-size: 14px; font-weight: 700; color: #cfe8d4; line-height: 1;
   }
   .zy-tone.light { right: auto; left: 50%; transform: translateX(-50%); top: -12px; bottom: auto; }
@@ -132,15 +132,15 @@
 <body>
 <div class="field-decor" aria-hidden="true">
 <svg viewBox="0 0 600 600" fill="none">
-  <polygon points="300,90 510,300 300,510 90,300" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="300,60 540,300 300,540 60,300" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linejoin="round"/>
   <circle cx="300" cy="300" r="26" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.8)" stroke-width="4"/>
   <rect x="286" y="296" width="28" height="8" rx="3" fill="#ffffff"/>
   <g fill="#ffffff" stroke="rgba(31,61,43,.35)" stroke-width="2">
-    <rect x="496" y="286" width="28" height="28" rx="4" transform="rotate(45 510 300)"/>
-    <rect x="286" y="76" width="28" height="28" rx="4" transform="rotate(45 300 90)"/>
-    <rect x="76" y="286" width="28" height="28" rx="4" transform="rotate(45 90 300)"/>
+    <rect x="526" y="286" width="28" height="28" rx="4" transform="rotate(45 540 300)"/>
+    <rect x="286" y="46" width="28" height="28" rx="4" transform="rotate(45 300 60)"/>
+    <rect x="46" y="286" width="28" height="28" rx="4" transform="rotate(45 60 300)"/>
   </g>
-  <polygon points="284,494 316,494 316,510 300,526 284,510" fill="#ffffff" stroke="rgba(31,61,43,.35)" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="284,524 316,524 316,540 300,556 284,540" fill="#ffffff" stroke="rgba(31,61,43,.35)" stroke-width="2" stroke-linejoin="round"/>
 </svg>
 </div>
 <main>
