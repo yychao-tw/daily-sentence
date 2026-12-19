@@ -104,6 +104,15 @@
     content: "📖 成語小故事"; display: block; font-size: 16px; font-weight: 800;
     color: #ffe08a; margin-bottom: 6px; letter-spacing: 1px;
   }
+  .idiom-quiz {
+    margin-top: 16px; background: rgba(255,255,255,.09);
+    border: 2px solid rgba(255,255,255,.3); border-radius: 18px;
+    padding: 16px 18px; font-size: 20px; line-height: 1.65; font-weight: 800; color: #ffd9d2;
+  }
+  .idiom-quiz::before {
+    content: "⚾ 成語小測驗"; display: block; font-size: 16px; font-weight: 800;
+    color: #ffe08a; margin-bottom: 6px; letter-spacing: 1px;
+  }
   .innings { margin-top: 22px; border-top: 3px dashed rgba(255,255,255,.35); padding-top: 18px; }
   .innings-title { font-size: 24px; font-weight: 900; color: #ffe08a; margin-bottom: 14px; }
   .inning {
@@ -193,7 +202,7 @@
         if (parts[1] === "重點" && parts.length >= 6) {
           byDate[d].highlights.push({ subject: parts[2], content: parts[3], challenge: parts[4], answer: parts[5] });
         } else if (!byDate[d].sentence) {
-          byDate[d].sentence = { topic: parts[1], meaning: parts[2], sentence: parts[3], story: parts[4] || "" };
+          byDate[d].sentence = { topic: parts[1], meaning: parts[2], sentence: parts[3], story: parts[4] || "", quiz: parts[5] || "", quizAnswer: parts[6] || "" };
         }
       }
       const days = Object.values(byDate).sort((a, b) => b.date.localeCompare(a.date));
@@ -243,7 +252,9 @@
               esc(topicText + "。" + day.sentence.sentence) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button></div>' +
             '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
             '<div class="bubble">' + esc(day.sentence.sentence) + "</div>" +
-            (day.sentence.story ? '<div class="story">' + esc(day.sentence.story) + "</div>" : "");
+            (day.sentence.story ? '<div class="story">' + esc(day.sentence.story) + "</div>" : "") +
+            (day.sentence.quiz ? '<div class="idiom-quiz">' + esc(day.sentence.quiz) +
+              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(day.sentence.quizAnswer) + "</div></details></div>" : "");
         }
         return html + inningsHtml(day);
       };
