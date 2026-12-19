@@ -198,14 +198,25 @@
       }
       const days = Object.values(byDate).sort((a, b) => b.date.localeCompare(a.date));
       if (!days.length) throw new Error("empty");
-      const inningsHtml = day => day.highlights.length ?
-        '<div class="innings"><div class="innings-title">🏟️ 今日五局挑戰</div>' +
-        day.highlights.map((h, i) =>
-          '<div class="inning"><div class="inning-subject">第' + "一二三四五"[i] + "局・" + esc(h.subject) + "</div>" +
-          '<div class="inning-content">' + esc(h.content) + "</div>" +
-          '<div class="inning-challenge">⚾ ' + esc(h.challenge) + "</div>" +
-          '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(h.answer) + "</div></details></div>"
-        ).join("") + "</div>" : "";
+      const inningsHtml = day => {
+        if (!day.highlights.length) return "";
+        const groups = [];
+        for (const h of day.highlights) {
+          let g = groups.find(x => x.subject === h.subject);
+          if (!g) { g = { subject: h.subject, items: [] }; groups.push(g); }
+          g.items.push(h);
+        }
+        const title = day.highlights.length > 5 ? "🏖️ 假日複習挑戰" : "🏟️ 今日五局挑戰";
+        return '<div class="innings"><div class="innings-title">' + title + "</div>" +
+          groups.map((g, i) =>
+            '<div class="inning"><div class="inning-subject">第' + "一二三四五"[i] + "局・" + esc(g.subject) + "</div>" +
+            g.items.map(h =>
+              '<div class="inning-content">' + esc(h.content) + "</div>" +
+              '<div class="inning-challenge">⚾ ' + esc(h.challenge) + "</div>" +
+              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(h.answer) + "</div></details>"
+            ).join('<div style="height:14px"></div>') + "</div>"
+          ).join("") + "</div>";
+      };
       const bodyHtml = day => {
         let html = "";
         if (day.sentence) {
@@ -238,10 +249,11 @@
       };
       list.innerHTML = days.map((day, i) => {
         if (i === 0) {
-          return '<section class="card latest"><span class="badge">🧢 今日打席・' + esc(day.date) + "</span>" +
+          const badge = day.sentence ? "🧢 今日打席・" : "🏖️ 假日複習・";
+          return '<section class="card latest"><span class="badge">' + badge + esc(day.date) + "</span>" +
             bodyHtml(day) + "</section>";
         }
-        const label = day.sentence ? day.sentence.topic.replace(/[（(][^）)]*[）)]\s*$/, "") : "各科重點";
+        const label = day.sentence ? day.sentence.topic.replace(/[（(][^）)]*[）)]\s*$/, "") : "假日複習";
         return '<details class="card"><summary><span class="badge">📋 ' + esc(day.date) + "</span>" +
           "<span>" + esc(label) + '</span><span class="open-hint"></span></summary>' +
           '<div class="card-body">' + bodyHtml(day) + "</div></details>";
