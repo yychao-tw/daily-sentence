@@ -113,6 +113,7 @@
     content: "⚾ 成語小測驗"; display: block; font-size: 16px; font-weight: 800;
     color: #ffe08a; margin-bottom: 6px; letter-spacing: 1px;
   }
+  .idiom-quiz.review-item::before { content: none; }
   .innings { margin-top: 22px; border-top: 3px dashed rgba(255,255,255,.35); padding-top: 18px; }
   .innings-title { font-size: 24px; font-weight: 900; color: #ffe08a; margin-bottom: 14px; }
   .inning {
@@ -198,8 +199,10 @@
       const byDate = {};
       for (const parts of lines) {
         const d = parts[0];
-        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [] };
-        if (parts[1] === "重點" && parts.length >= 6) {
+        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [], idiomReview: [] };
+        if (parts[1] === "成語複習" && parts.length >= 6) {
+          byDate[d].idiomReview.push({ topic: parts[2], meaning: parts[3], quiz: parts[4], answer: parts[5] });
+        } else if (parts[1] === "重點" && parts.length >= 6) {
           byDate[d].highlights.push({ subject: parts[2], content: parts[3], challenge: parts[4], answer: parts[5] });
         } else if (!byDate[d].sentence) {
           byDate[d].sentence = { topic: parts[1], meaning: parts[2], sentence: parts[3], story: parts[4] || "", quiz: parts[5] || "", quizAnswer: parts[6] || "" };
@@ -255,6 +258,13 @@
             (day.sentence.story ? '<div class="story">' + esc(day.sentence.story) + "</div>" : "") +
             (day.sentence.quiz ? '<div class="idiom-quiz">' + esc(day.sentence.quiz) +
               '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(day.sentence.quizAnswer) + "</div></details></div>" : "");
+        }
+        if (day.idiomReview && day.idiomReview.length) {
+          html += '<div class="section-title">📚 本週成語複習</div>' +
+            day.idiomReview.map(r =>
+              '<div class="idiom-quiz review-item">' + esc(r.topic) + "<br>" + esc(r.quiz) +
+              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details></div>"
+            ).join("");
         }
         return html + inningsHtml(day);
       };
