@@ -9,6 +9,24 @@
 <meta name="theme-color" content="#175c33">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?export=view&id=1oU0Cg9exHOr4JKsHcaHc4gKM0wCCFbYl">
 <meta name="apple-mobile-web-app-title" content="每日學習全壘打">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<script>
+  // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
+  var PAGE_VERSION = "2026-12-19-3";
+  (function () {
+    if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
+    fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var m = html.match(/PAGE_VERSION = "([^"]+)"/);
+        if (m && m[1] !== PAGE_VERSION) {
+          sessionStorage.setItem("ds-reloaded", m[1]);
+          location.replace(location.pathname + "?v=" + Date.now());
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
 
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
