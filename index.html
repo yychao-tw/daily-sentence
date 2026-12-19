@@ -227,7 +227,15 @@
               '<div class="inning-challenge">⚾ ' + esc(h.challenge) + "</div>" +
               '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(h.answer) + "</div></details>"
             ).join('<div style="height:14px"></div>') + "</div>"
-          ).join("") + "</div>";
+          ).join("") +
+          (day.idiomReview && day.idiomReview.length ?
+            '<div class="inning"><div class="inning-subject">第六局・成語複習</div>' +
+            day.idiomReview.map(r =>
+              '<div class="inning-content">' + esc(r.topic) + "</div>" +
+              '<div class="inning-challenge">⚾ ' + esc(r.quiz) + "</div>" +
+              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details>"
+            ).join('<div style="height:14px"></div>') + "</div>" : "") +
+          "</div>";
       };
       const bodyHtml = day => {
         let html = "";
@@ -258,13 +266,6 @@
             (day.sentence.story ? '<div class="story">' + esc(day.sentence.story) + "</div>" : "") +
             (day.sentence.quiz ? '<div class="idiom-quiz">' + esc(day.sentence.quiz) +
               '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(day.sentence.quizAnswer) + "</div></details></div>" : "");
-        }
-        if (day.idiomReview && day.idiomReview.length) {
-          html += '<div class="section-title">📚 本週成語複習</div>' +
-            day.idiomReview.map(r =>
-              '<div class="idiom-quiz review-item">' + esc(r.topic) + "<br>" + esc(r.quiz) +
-              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details></div>"
-            ).join("");
         }
         return html + inningsHtml(day);
       };
