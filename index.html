@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-19-4";
+  var PAGE_VERSION = "2026-12-21-1";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -149,6 +149,8 @@
   }
   details.answer summary::-webkit-details-marker { display: none; }
   .answer-text { margin-top: 10px; font-size: 20px; line-height: 1.65; font-weight: 700; color: #b9e7c0; }
+  .char-item { font-size: 20px; line-height: 1.65; margin: 4px 0; }
+  .char-item b { color: #ffe08a; font-size: 22px; }
   .msg {
     font-size: 21px; font-weight: 800; line-height: 1.7; text-align: center;
     padding: 28px 8px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.35);
@@ -217,9 +219,13 @@
       const byDate = {};
       for (const parts of lines) {
         const d = parts[0];
-        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [], idiomReview: [] };
+        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [], idiomReview: [], charLesson: null, charReview: [] };
         if (parts[1] === "成語複習" && parts.length >= 6) {
           byDate[d].idiomReview.push({ topic: parts[2], meaning: parts[3], quiz: parts[4], answer: parts[5] });
+        } else if (parts[1] === "國字辨析" && parts.length >= 6) {
+          byDate[d].charLesson = { title: parts[2], content: parts[3], challenge: parts[4], answer: parts[5] };
+        } else if (parts[1] === "國字複習" && parts.length >= 5) {
+          byDate[d].charReview.push({ title: parts[2], challenge: parts[3], answer: parts[4] });
         } else if (parts[1] === "重點" && parts.length >= 6) {
           byDate[d].highlights.push({ subject: parts[2], content: parts[3], challenge: parts[4], answer: parts[5] });
         } else if (!byDate[d].sentence) {
@@ -236,7 +242,7 @@
           if (!g) { g = { subject: h.subject, items: [] }; groups.push(g); }
           g.items.push(h);
         }
-        const title = day.highlights.length > 5 ? "🏖️ 假日複習挑戰" : "🏟️ 今日六局挑戰";
+        const title = day.highlights.length > 5 ? "🏖️ 假日複習挑戰" : (day.charLesson ? "🏟️ 今日七局挑戰" : "🏟️ 今日六局挑戰");
         return '<div class="innings"><div class="innings-title">' + title + "</div>" +
           groups.map((g, i) =>
             '<div class="inning"><div class="inning-subject">第' + "一二三四五"[i] + "局・" + esc(g.subject) + "</div>" +
@@ -252,6 +258,22 @@
               [{ topic: day.sentence.topic, quiz: day.sentence.quiz, answer: day.sentence.quizAnswer }]).map(r =>
 
               '<div class="inning-challenge">⚾ ' + esc(r.quiz) + "</div>" +
+              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details>"
+            ).join('<div style="height:14px"></div>') + "</div>" : "") +
+          (day.charLesson ?
+            '<div class="inning"><div class="inning-subject">第七局・國字辨辨看</div>' +
+            '<div class="inning-content">' + esc(day.charLesson.title) + "</div>" +
+            day.charLesson.content.split(/[；;]/).map(x => x.trim()).filter(Boolean).map(x => {
+              const m = x.match(/^(.{1,3}?)([：:])(.*)$/);
+              return '<div class="char-item">' + (m ? "<b>" + esc(m[1]) + "</b>" + esc(m[2] + m[3]) : esc(x)) + "</div>";
+            }).join("") +
+            '<div class="inning-challenge">⚾ ' + esc(day.charLesson.challenge) + "</div>" +
+            '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(day.charLesson.answer) + "</div></details></div>" : "") +
+          ((day.charReview && day.charReview.length) ?
+            '<div class="inning"><div class="inning-subject">第八局・國字複習</div>' +
+            day.charReview.map(r =>
+              '<div class="inning-content">' + esc(r.title) + "</div>" +
+              '<div class="inning-challenge">⚾ ' + esc(r.challenge) + "</div>" +
               '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details>"
             ).join('<div style="height:14px"></div>') + "</div>" : "") +
           "</div>";
