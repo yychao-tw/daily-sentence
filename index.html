@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-21-1";
+  var PAGE_VERSION = "2026-12-28-1";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -118,10 +118,14 @@
     border: 2px solid rgba(255,224,138,.45); border-radius: 18px;
     padding: 16px 18px; font-size: 19px; line-height: 1.7; color: #fdf3d7;
   }
-  .story::before {
-    content: "📖 成語小故事"; display: block; font-size: 16px; font-weight: 800;
-    color: #ffe08a; margin-bottom: 6px; letter-spacing: 1px;
+  .story-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
   }
+  .story-title {
+    font-size: 16px; font-weight: 800; color: #ffe08a; letter-spacing: 1px;
+  }
+  .story .speak { width: 40px; height: 40px; margin-left: auto; }
+  .story .speak svg { width: 21px; height: 21px; }
   .idiom-quiz {
     margin-top: 16px; background: rgba(255,255,255,.09);
     border: 2px solid rgba(255,255,255,.3); border-radius: 18px;
@@ -304,7 +308,10 @@
               esc(topicText + "。" + day.sentence.sentence) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button></div>' +
             '<div class="meaning">' + esc(day.sentence.meaning) + "</div>" +
             '<div class="bubble">' + esc(day.sentence.sentence) + "</div>" +
-            (day.sentence.story ? '<div class="story">' + esc(day.sentence.story) + "</div>" : "");
+            (day.sentence.story ? '<div class="story"><div class="story-head"><span class="story-title">📖 成語小故事</span>' +
+              '<button class="speak" aria-label="唸小故事" title="唸小故事" onclick="speakSentence(this.dataset.text)" data-text="' +
+              esc(day.sentence.story) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button></div>' +
+              esc(day.sentence.story) + "</div>" : "");
         }
         return html + inningsHtml(day);
       };
