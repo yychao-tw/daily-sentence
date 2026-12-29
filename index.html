@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-29-1";
+  var PAGE_VERSION = "2026-12-29-2";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -157,8 +157,6 @@
   .char-item b { color: #ffe08a; font-size: 22px; }
   .baseball-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
   .baseball-title { font-size: 22px; font-weight: 900; color: #ffe08a; line-height: 1.4; }
-  .baseball-head .speak { width: 40px; height: 40px; margin-left: auto; }
-  .baseball-head .speak svg { width: 21px; height: 21px; }
   .msg {
     font-size: 21px; font-weight: 800; line-height: 1.7; text-align: center;
     padding: 28px 8px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.35);
@@ -288,9 +286,7 @@
             ).join('<div style="height:14px"></div>') + "</div>" : "") +
           (day.baseball ?
             '<div class="inning"><div class="inning-subject">第九局・棒球小知識</div>' +
-            '<div class="baseball-head"><span class="baseball-title">' + esc(day.baseball.title) + "</span>" +
-            '<button class="speak" aria-label="唸棒球小知識" title="唸棒球小知識" onclick="speakSentence(this.dataset.text)" data-text="' +
-            esc(day.baseball.title + "。" + day.baseball.content) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button></div>' +
+            '<div class="baseball-head"><span class="baseball-title">' + esc(day.baseball.title) + "</span></div>" +
             '<div class="inning-content">' + esc(day.baseball.content) + "</div></div>" : "") +
           "</div>";
       };
