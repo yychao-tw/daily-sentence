@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-30-1";
+  var PAGE_VERSION = "2026-12-30-2";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -156,6 +156,9 @@
   .char-item { font-size: 20px; line-height: 1.65; margin: 4px 0; }
   .char-item b { color: #ffe08a; font-size: 22px; }
   .char-zhuyin { color: #cfe8d2; font-size: 17px; white-space: nowrap; }
+  .choice-item { font-size: 20px; line-height: 1.65; margin: 2px 0 2px 8px; }
+  .answer-line { margin: 4px 0; }
+  .inning-subhead { font-size: 19px; font-weight: 900; color: #ffd9d2; margin: 12px 0 4px; }
   .baseball-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
   .baseball-title { font-size: 22px; font-weight: 900; color: #ffe08a; line-height: 1.4; }
   .msg {
@@ -226,13 +229,15 @@
       const byDate = {};
       for (const parts of lines) {
         const d = parts[0];
-        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [], idiomReview: [], charLesson: null, charReview: [], baseball: null };
+        byDate[d] = byDate[d] || { date: d, sentence: null, highlights: [], idiomReview: [], charLesson: null, charReview: [], wordChoice: [], baseball: null };
         if (parts[1] === "成語複習" && parts.length >= 6) {
           byDate[d].idiomReview.push({ topic: parts[2], meaning: parts[3], quiz: parts[4], answer: parts[5] });
         } else if (parts[1] === "國字辨析" && parts.length >= 6) {
           byDate[d].charLesson = { title: parts[2], content: parts[3], challenge: parts[4], answer: parts[5] };
         } else if (parts[1] === "國字複習" && parts.length >= 5) {
           byDate[d].charReview.push({ title: parts[2], challenge: parts[3], answer: parts[4] });
+        } else if (parts[1] === "恰當詞語" && parts.length >= 5) {
+          byDate[d].wordChoice.push({ question: parts[2], options: parts[3], answer: parts[4] });
         } else if (parts[1] === "棒球知識" && parts.length >= 4) {
           byDate[d].baseball = { title: parts[2], content: parts[3] };
         } else if (parts[1] === "重點" && parts.length >= 6) {
@@ -278,13 +283,29 @@
             }).join("") +
             '<div class="inning-challenge">⚾ ' + esc(day.charLesson.challenge) + "</div>" +
             '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(day.charLesson.answer) + "</div></details></div>" : "") +
-          ((day.charReview && day.charReview.length) ?
-            '<div class="inning"><div class="inning-subject">第八局・國字複習</div>' +
-            day.charReview.map(r =>
-              '<div class="inning-content">' + esc(r.title) + "</div>" +
-              '<div class="inning-challenge">⚾ ' + esc(r.challenge) + "</div>" +
-              '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details>"
-            ).join('<div style="height:14px"></div>') + "</div>" : "") +
+          (((day.charReview && day.charReview.length) || (day.wordChoice && day.wordChoice.length)) ?
+            '<div class="inning"><div class="inning-subject">第八局・' +
+            ((day.charReview && day.charReview.length) && (day.wordChoice && day.wordChoice.length) ? "國字複習與恰當詞語" :
+              (day.charReview && day.charReview.length) ? "國字複習" : "恰當詞語") + "</div>" +
+            ((day.charReview && day.charReview.length) ?
+              ((day.wordChoice && day.wordChoice.length) ? '<div class="inning-subhead">國字複習</div>' : "") +
+              day.charReview.map(r =>
+                '<div class="inning-content">' + esc(r.title) + "</div>" +
+                '<div class="inning-challenge">⚾ ' + esc(r.challenge) + "</div>" +
+                '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(r.answer) + "</div></details>"
+              ).join('<div style="height:14px"></div>') : "") +
+            ((day.wordChoice && day.wordChoice.length) ?
+              ((day.charReview && day.charReview.length) ? '<div class="inning-subhead">恰當詞語</div>' : "") +
+              day.wordChoice.map((q, qi) =>
+                '<div class="inning-challenge">⚾ ' + (qi + 1) + ". " + esc(q.question) + "</div>" +
+                q.options.split("、").map((o, oi) =>
+                  '<div class="choice-item">' + "①②③④"[oi] + esc(o.trim()) + "</div>").join("") +
+                '<details class="answer"><summary>看答案</summary><div class="answer-text">' +
+                q.answer.split(/[；;]/).map(x => x.trim()).filter(Boolean).map(x =>
+                  '<div class="answer-line">' + esc(x) + "</div>").join("") +
+                "</div></details>"
+              ).join('<div style="height:14px"></div>') : "") +
+            "</div>" : "") +
           (day.baseball ?
             '<div class="inning"><div class="inning-subject">第九局・棒球小知識</div>' +
             '<div class="baseball-head"><span class="baseball-title">' + esc(day.baseball.title) + "</span></div>" +
