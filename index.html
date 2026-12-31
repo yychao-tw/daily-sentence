@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-31-4";
+  var PAGE_VERSION = "2026-12-31-5";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -148,7 +148,6 @@
   .point-item { font-size: 20px; line-height: 1.65; margin: 2px 0 2px 8px; padding-left: 1.1em; text-indent: -1.1em; }
   .inning-challenge { font-size: 20px; line-height: 1.65; font-weight: 800; margin-top: 8px; color: #ffd9d2; }
   .diagram { margin: 12px 0 4px; }
-  .diagram-title { font-size: 16px; font-weight: 800; color: #ffe08a; letter-spacing: 1px; margin-bottom: 6px; }
   .diagram img { display: block; width: 72%; max-width: 520px; max-height: 420px; object-fit: contain; height: auto; margin: 0 auto; border-radius: 14px; }
   details.answer { margin-top: 10px; }
   details.answer summary {
@@ -286,8 +285,7 @@
             g.items.map((h, hi) =>
               contentHtml(h.content) +
               (hi === 0 ? (day.diagrams || []).filter(x => x.subject === g.subject).map(x =>
-                '<div class="diagram"><div class="diagram-title">🖼️ ' + esc(x.title) + "</div>" +
-                diagramImg(x) + "</div>"
+                '<div class="diagram">' + diagramImg(x) + "</div>"
               ).join("") : "") +
               '<div class="inning-challenge">⚾ ' + esc(h.challenge) + "</div>" +
               '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(h.answer) + "</div></details>"
