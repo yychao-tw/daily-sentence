@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-31-2";
+  var PAGE_VERSION = "2026-12-31-3";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -261,6 +261,16 @@
         return '<div class="point-title">' + esc(segs[0]) + "</div>" +
           segs.slice(1).map(x => '<div class="point-item">• ' + esc(x) + "</div>").join("");
       };
+      const diagramImg = x => {
+        const m = String(x.url || "").match(/[?&]id=([^&]+)/);
+        const id = m ? m[1] : "";
+        const thumb = id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200" : x.url;
+        const uc = id ? "https://drive.google.com/uc?export=view&id=" + id : "";
+        const primary = /\/thumbnail\?/.test(x.url || "") ? thumb : (x.url || thumb);
+        const fallback = primary === thumb ? uc : thumb;
+        return '<img src="' + esc(primary) + '" alt="' + esc(x.title) + '" loading="lazy" ' +
+          'onerror="if(!this.dataset.fbk&&\'' + esc(fallback) + '\'){this.dataset.fbk=1;this.src=\'' + esc(fallback) + '\';}else{this.style.display=\'none\';}">';
+      };
       const inningsHtml = day => {
         if (!day.highlights.length && !day.baseball) return "";
         const groups = [];
@@ -277,7 +287,7 @@
               contentHtml(h.content) +
               (hi === 0 ? (day.diagrams || []).filter(x => x.subject === g.subject).map(x =>
                 '<div class="diagram"><div class="diagram-title">🖼️ ' + esc(x.title) + "</div>" +
-                '<img src="' + esc(x.url) + '" alt="' + esc(x.title) + '" loading="lazy"></div>'
+                diagramImg(x) + "</div>"
               ).join("") : "") +
               '<div class="inning-challenge">⚾ ' + esc(h.challenge) + "</div>" +
               '<details class="answer"><summary>看答案</summary><div class="answer-text">' + esc(h.answer) + "</div></details>"
