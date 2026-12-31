@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
   // Auto-update: if a newer version of this page exists, reload once with a fresh URL.
-  var PAGE_VERSION = "2026-12-31-3";
+  var PAGE_VERSION = "2026-12-31-4";
   (function () {
     if (sessionStorage.getItem("ds-reloaded") === PAGE_VERSION) return;
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
@@ -149,7 +149,7 @@
   .inning-challenge { font-size: 20px; line-height: 1.65; font-weight: 800; margin-top: 8px; color: #ffd9d2; }
   .diagram { margin: 12px 0 4px; }
   .diagram-title { font-size: 16px; font-weight: 800; color: #ffe08a; letter-spacing: 1px; margin-bottom: 6px; }
-  .diagram img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 14px; }
+  .diagram img { display: block; width: 72%; max-width: 520px; max-height: 420px; object-fit: contain; height: auto; margin: 0 auto; border-radius: 14px; }
   details.answer { margin-top: 10px; }
   details.answer summary {
     cursor: pointer; list-style: none; display: inline-block;
